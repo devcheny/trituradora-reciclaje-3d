@@ -45,7 +45,7 @@ Archivo: `dosificador_husillo.sc` (todo paramétrico). Cotas en el sistema del d
 ## Reductora planetaria 4:1 (opcional, para más par)
 Va entre el motor y la pared del suplemento, en los mismos 2 taladros M4. No hay que reimprimir el husillo: el eje de salida acaba en una D igual que la del motor (Ø4,9 con planos a 2,9) y se pega en el agujero en D del cubo.
 
-Diseño: `reductora_planetaria_dosificador.sc`. Módulo 0,8, sol de 12 dientes, 3 satélites de 12 y corona interior de 36 (relación 1 + 36/12 = 4:1, mismo sentido de giro que el motor). Ancho de diente 6 mm, juego 0,15 mm.
+Diseño: `reductora_planetaria_dosificador.sc`. Módulo 1,0, sol de 9 dientes, 3 satélites de 9 y corona interior de 27 (relación 1 + 27/9 = 4:1, mismo sentido de giro que el motor). Ancho de diente 6 mm (corona 6,5), juego 0,15 mm. Satélites en pivotes a 9 mm del eje. Con módulo 0,8 los dientes salían con una sola línea; con 1,0 el diente mide 1,5 mm en el primitivo.
 
 Piezas (STL en `stl/`):
 | Pieza | Cantidad | Cara de apoyo |
@@ -57,7 +57,7 @@ Piezas (STL en `stl/`):
 | `reductora_sol` (agujero en D para el eje del motor) | 1 | plana |
 | `reductora_satelite_x3` | 3 | plana |
 
-Impresión: PETG, capa de 0,12 a 0,16 mm para los dientes de módulo 0,8, 3 perímetros, sin soportes. Si los satélites quedan duros en los pivotes, pasa una broca de 3,4 a mano.
+Impresión: PETG, capa de 0,12 a 0,16 mm, 3 perímetros, sin soportes. El sol de 9 dientes deja solo 0,7 mm de pared entre el fondo del diente y el agujero en D: imprímelo al 100 % de relleno y, si no entra suave, pégalo al eje en vez de forzarlo. Si los satélites quedan duros en los pivotes, pasa una broca de 3,4 a mano.
 
 Montaje:
 1. Mete el eje de salida en la carcasa desde dentro: la D sale por el agujero central Ø9,6 y el hexágono queda dentro.
