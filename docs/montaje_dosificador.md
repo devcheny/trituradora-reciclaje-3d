@@ -8,17 +8,17 @@ Archivo: `dosificador_husillo.sc` (todo paramétrico). Cotas en el sistema del d
 | dosificador_husillo.stl | Vertical, cubo del motor abajo | Álabe a 45° por debajo y cara plana de empuje arriba. El álabe se prolonga hasta 1 mm de la tapa del motor y acaba en corte recto (sin punta). Unos 69 g macizo. 3-4 perímetros, 30 % de relleno. |
 | dosificador_canaleta.stl | Apoyada en el fondo plano, chimenea vertical | Taladros de la tapa en horizontal (Ø15 y 2× Ø4,2): puente corto, sin soporte. |
 | dosificador_calzo.stl | Ranura hacia arriba | Se pega bajo la U con cianoacrilato o CA + activador. |
-| dosificador_adaptador_botella.stl | Boca hacia abajo (cara ancha en la cama) | Desmontable: solo para usar con botella. Se apoya en el cajón en V. |
+| dosificador_chimenea_botella.stl | Placa de apoyo en la cama, cuello hacia arriba | Desmontable: solo para usar con botella. Se apoya en los rellanos de las aletas con 4 pasadores. |
 
 ## Cotas clave
 - Husillo Ø42, núcleo Ø14, paso 25, 110 mm de álabe más un cubo de 3 mm. Agujero en D Ø5,1 con planos a 3,1 mm, 9 mm de profundidad (unos 7 mm de eje enganchado).
-- U: R interior 22,5 mm (1,5 mm de holgura), pared 2,5 mm, fondo exterior plano 25 mm por debajo del eje. Abierta por arriba, con paredes hasta 21 mm sobre el eje (`h_pared = D_husillo / 2`) para que los trozos no salten por encima. Bajo la chimenea hay un collar con techo a 45°, abierto aguas abajo con una ventana en rampa a 45° (`Ventana_chimenea`, `y_ventana`) para que ningún trozo quede pellizcado entre el borde del cuello y el álabe.
+- U: R interior 22,5 mm (1,5 mm de holgura), pared 2,5 mm, fondo exterior plano 25 mm por debajo del eje. Abierta por arriba en todo el largo, con paredes hasta 21 mm sobre el eje (`h_pared = D_husillo / 2`) y las aletas en V encima. El collar fijo con techo y la chimenea fija ya no existen (features suprimidas: `Chimenea`, `Boca_chimenea`, `Abrir_U_atras`, `Ventana_chimenea`).
 - Tapa del motor: Ø15 para el cubo y 2× Ø4,2 a ±17,5 mm, 8 mm por encima del eje.
-- **Cajón en V y adaptador de botella** (desde la v. del 15/12/2026):
-  - El cuello de la chimenea se corta a media altura (`y_corte`, 56,5 mm sobre el eje). La mitad de abajo (asiento del labio Ø34/Ø39) sigue en la canaleta.
-  - Encima, la canaleta lleva un cajón en V con paredes a 45° (`alto_cajon` 20 mm, `pared_cajon` 2,5 mm). Por los dos lados largos y por el del motor llega hasta las paredes del suplemento (`ancho_tolva` 76 mm, `holgura_tolva` 0,5 mm), así que lo que cae dentro solo puede ir al husillo.
-  - **Sin botella**: se echan las piezas grandes directamente en el cajón y el husillo las va dosificando.
-  - **Con botella**: se apoya el adaptador en el cajón. Su faldón cónico a 45° asienta en las paredes en V y se centra solo. Lleva el asiento del labio a 45° y el encaje Ø39 × 11 mm. La boca de la botella queda unos 8,5 mm más alta que antes, a unos 38,5 mm sobre la punta del álabe.
+- **Aletas en V y chimenea desmontable** (15/12/2026):
+  - La U va abierta por arriba en todo su largo. Desde el borde de cada pared (`h_pared`) sale una aleta a 45° hacia fuera que llega hasta las paredes del suplemento (`x_aleta` = `ancho_tolva`/2 − `holgura_tolva` = 37,5 mm). Lo que rebosa por encima del husillo resbala de vuelta a la U y no cae a la tolva hasta el final de la canaleta.
+  - Arriba de cada aleta hay un rellano plano de 4,5 mm (`apoyo_aleta`) a `y_apoyo` = 31,5 mm sobre el eje, con 2 agujeros Ø3,4 por lado (`D_pasador`) a `z_entrada` ± 23 mm.
+  - **Chimenea de la botella** (pieza aparte, `Chimenea_botella`): placa de 3 mm que apoya en los dos rellanos con 4 agujeros a juego, y el tubo de siempre (Ø34, asiento del labio a 51 mm y encaje Ø39 × 11). Se fija con 4 pasadores: tornillos M3 × 10-12 metidos sin apretar, o trozos de varilla de 3 mm. Aguas abajo, el tubo y la placa van abiertos con una rampa a 45° para que no se pellizque ningún trozo.
+  - **Sin botella**: se quita la chimenea y se echan las piezas grandes en la V.
 - Chimenea: Ø34 interior (boca de la botella Ø33), centrada a 35 mm del inicio del álabe (`z_entrada`). Encaje del cuello Ø39 × 11 mm (rosca de la botella Ø38 × 10 mm medida): el labio de la botella apoya en el escalón Ø34/Ø39. Boca de la botella a 30 mm sobre la punta del álabe (`caida_botella`): borde de la chimenea a 62 mm sobre el eje, 25 mm por debajo del borde del suplemento.
 - Descarga: ventana de 32 mm en el fondo desde z 88 hasta el final (lado izquierdo del separador).
 - Calzo de 8 mm con una ranura de 5,6 × 4 mm sobre el canto del separador. Separador real a 81,5 mm de la cara exterior de la tapa del motor (z 78-83, parámetro `z_separador`).
@@ -34,7 +34,7 @@ Archivo: `dosificador_husillo.sc` (todo paramétrico). Cotas en el sistema del d
 3. Mete la U en el suplemento con la tapa contra la pared, el calzo montado sobre el separador.
 4. Motor por fuera: 2 tornillos M4 × 12 que atraviesan oreja + pared + tapa; tuerca por dentro (cabe entre la pared de la U y el álabe, que a ese radio empieza a 12 mm de la tapa).
 5. Enchufa el husillo al eje desde dentro antes de apretar del todo.
-6. Con botella: pon el adaptador en el cajón y mete la botella boca abajo, sin tapón, con la rosca en el encaje. Sin botella: quita el adaptador y echa las piezas en el cajón.
+6. Con botella: pon la chimenea sobre los rellanos de las aletas, mete los 4 pasadores y la botella boca abajo, sin tapón, con la rosca en el encaje. Sin botella: quita la chimenea y echa las piezas en la V.
 
 ## Avisos
 - Par del 28BYJ-48: unos 0,03 N·m, es decir, unos 1,5 N en la punta del álabe. Un trozo de 10 mm que se cruce entre la punta del álabe y la pared (1,5 mm) lo para.
