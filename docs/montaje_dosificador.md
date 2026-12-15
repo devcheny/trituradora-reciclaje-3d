@@ -43,7 +43,7 @@ Archivo: `dosificador_husillo.sc` (todo paramétrico). Cotas en el sistema del d
 - El husillo va en voladizo y descansa en la U por la punta. Si roza demasiado, se puede añadir un pivote en el extremo.
 
 ## Reductora planetaria 4:1 (opcional, para más par)
-Va entre el motor y la pared del suplemento, en los mismos 2 taladros M4. No hay que reimprimir el husillo: el eje de salida acaba en una D igual que la del motor (Ø4,9 con planos a 2,9) y se pega en el agujero en D del cubo.
+Va entre el motor y la pared del suplemento, en los mismos 2 taladros M4. No hay que reimprimir el husillo: el eje de salida acaba en una D de Ø4,8 con planos a 2,8 (0,2 mm menos que el eje del motor, que ya entraba justo) y se pega en el agujero en D del cubo. El sol lleva la D a Ø5,2 / 3,2 para que entre en el eje del motor sin forzar.
 
 Diseño: `reductora_planetaria_dosificador.sc`. Módulo 1,0, sol de 9 dientes, 3 satélites de 9 y corona interior de 27 (relación 1 + 27/9 = 4:1, mismo sentido de giro que el motor). Ancho de diente 6 mm (corona 6,5), juego 0,15 mm. Satélites en pivotes a 9 mm del eje. Con módulo 0,8 los dientes salían con una sola línea; con 1,0 el diente mide 1,5 mm en el primitivo.
 
