@@ -1,0 +1,4 @@
+*.sc binary
+*.stl binary
+*.3mf binary
+*.ino text eol=crlf
