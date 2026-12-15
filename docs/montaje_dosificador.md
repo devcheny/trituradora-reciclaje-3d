@@ -41,3 +41,31 @@ Archivo: `dosificador_husillo.sc` (todo paramétrico). Cotas en el sistema del d
 - El firmware lo mueve a paso completo con dos bobinas, con rampa de arranque y a unos 7 rpm (`DOSIF_US_POR_PASO`), porque por encima de unos 100-250 pasos/s pierde par y se salta pasos. Sin marcha atrás. Se calibra al vuelo con `s dosifus` / `s cebadous`.
 - Boca de la Solán de 1,5 L: 33 mm interiores. Con trozos de 10 × 10 el riesgo de bóveda es bajo.
 - El husillo va en voladizo y descansa en la U por la punta. Si roza demasiado, se puede añadir un pivote en el extremo.
+
+## Reductora planetaria 4:1 (opcional, para más par)
+Va entre el motor y la pared del suplemento, en los mismos 2 taladros M4. No hay que reimprimir el husillo: el eje de salida acaba en una D igual que la del motor (Ø4,9 con planos a 2,9) y se pega en el agujero en D del cubo.
+
+Diseño: `reductora_planetaria_dosificador.sc`. Módulo 0,8, sol de 12 dientes, 3 satélites de 12 y corona interior de 36 (relación 1 + 36/12 = 4:1, mismo sentido de giro que el motor). Ancho de diente 6 mm, juego 0,15 mm.
+
+Piezas (STL en `stl/`):
+| Pieza | Cantidad | Cara de apoyo |
+|---|---|---|
+| `reductora_carcasa` (corona + orejas M4) | 1 | cara que toca la pared |
+| `reductora_tapa_motor` | 1 | plana |
+| `reductora_portasatelites` (con 3 pivotes Ø3) | 1 | disco abajo, pivotes arriba |
+| `reductora_eje_salida` | 1 | ya orientada en el STL |
+| `reductora_sol` (agujero en D para el eje del motor) | 1 | plana |
+| `reductora_satelite_x3` | 3 | plana |
+
+Impresión: PETG, capa de 0,12 a 0,16 mm para los dientes de módulo 0,8, 3 perímetros, sin soportes. Si los satélites quedan duros en los pivotes, pasa una broca de 3,4 a mano.
+
+Montaje:
+1. Mete el eje de salida en la carcasa desde dentro: la D sale por el agujero central Ø9,6 y el hexágono queda dentro.
+2. Encaja el portasatélites en el hexágono, con los pivotes hacia el motor. Pégalo si baila.
+3. Pon los 3 satélites en los pivotes y engrasa los dientes (grasa de litio o PTFE).
+4. Mete el sol a presión en el eje del motor, a tope contra el resalte. Con el eje de 10 mm, el sol queda entre z 7,5 y 13,5 y la punta del eje queda a 0,5 mm del portasatélites.
+5. Tapa sobre el motor (el resalte Ø9 del motor entra en el Ø9,6) y mete el sol entre los satélites girando un poco hasta que engrane.
+6. Pega la D de salida en el cubo del husillo (cianoacrilato o epoxi), con el husillo ya dentro de la U.
+7. Tornillos: M4 × 30 en lugar de los M4 × 12 (la reductora añade 17 mm), con la tuerca por dentro como antes.
+
+El motor queda 17 mm más hacia fuera. Con 4:1 el husillo gira a 1/4 de velocidad: a 4000 µs por paso son unas 1,8 rpm. Si quieres el mismo caudal que antes, baja `s dosifus` a 2500-3000; el par extra compensa la pérdida a esa velocidad. `DOSIF_SENTIDO` no cambia.
