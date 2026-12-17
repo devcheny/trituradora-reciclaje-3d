@@ -9,7 +9,7 @@ Archivo: `dosificador_husillo.sc` (todo paramétrico). Cotas en el sistema del d
 | dosificador_canaleta.stl | Apoyada en el fondo plano, chimenea vertical | Taladros de la tapa en horizontal (Ø15 y 2× Ø4,2): puente corto, sin soporte. |
 | dosificador_calzo.stl | Ranura hacia arriba | Se pega bajo la U con cianoacrilato o CA + activador. |
 | dosificador_chimenea_botella.stl | Placa de apoyo en la cama, cuello hacia arriba | Desmontable: solo para usar con botella. Se apoya en los rellanos de las aletas con 4 pasadores. |
-| dosificador_chimenea_tolva_V.stl | Placa de apoyo en la cama, embudo hacia arriba | Alternativa a la chimenea de la botella: tolva en V del ancho del suplemento con ranura de salida de 20 mm. Mismos 4 pasadores. Unos 54 g. |
+| dosificador_chimenea_tolva_V.stl | Placa de apoyo en la cama, embudo hacia arriba | Alternativa a la chimenea de la botella: tolva en V del ancho del suplemento con ranura de salida de 20 mm y collarín recto de 10 mm para ampliarla. Mismos 4 pasadores. Unos 63 g. |
 
 ## Cotas clave
 - Husillo Ø42, núcleo Ø14, paso 25, 110 mm de álabe más un cubo de 3 mm. Agujero en D Ø5,1 con planos a 3,1 mm, 9 mm de profundidad (unos 7 mm de eje enganchado).
@@ -22,6 +22,7 @@ Archivo: `dosificador_husillo.sc` (todo paramétrico). Cotas en el sistema del d
   - **Sin botella**: se quita la chimenea y se echan las piezas grandes en la V.
   - **Chimenea-tolva en V** (17/12/2026, pieza aparte `Chimenea_tolva_V`, no sustituye a la de la botella): misma placa de 3 mm sobre los rellanos y los mismos 4 agujeros de pasador. De la placa suben dos paredes inclinadas (unos 66° sobre la horizontal, 2,5 mm de pared) desde una ranura de salida de 20 mm (`ancho_boca_tolva`), centrada sobre el husillo, hasta 74 mm de ancho arriba (casi el ancho interior del suplemento, 76 mm), con la boca a ras del borde del suplemento (`y_borde_supl` = 87 mm sobre el eje). Largo 68 mm (z 5 a 73), testeros verticales en los dos extremos. El testero de aguas abajo lleva una ventana del ancho de la ranura con el borde a 45°, como la chimenea de la botella, para que no se pellizquen trozos. Se imprime con la placa en la cama, sin soportes (las paredes se abren 24° respecto a la vertical).
   - Los pasadores quedan debajo de las paredes inclinadas: mételos primero en los rellanos de la canaleta y baja la tolva encima.
+  - Ampliable (cambio de Cheny): la boca lleva un collarín recto de 10 mm (pared de 2,5 mm, 74 × 68 mm por fuera) para encajar un suplemento encima. La boca queda 10 mm por encima del borde del suplemento.
 - Chimenea: Ø34 interior (boca de la botella Ø33), centrada a 35 mm del inicio del álabe (`z_entrada`). Encaje del cuello Ø39 × 11 mm (rosca de la botella Ø38 × 10 mm medida): el labio de la botella apoya en el escalón Ø34/Ø39. Boca de la botella a 30 mm sobre la punta del álabe (`caida_botella`): borde de la chimenea a 62 mm sobre el eje, 25 mm por debajo del borde del suplemento.
 - Descarga: ventana de 32 mm en el fondo desde z 88 hasta el final (lado izquierdo del separador).
 - Calzo de 8 mm con una ranura de 5,6 × 4 mm sobre el canto del separador. Separador real a 81,5 mm de la cara exterior de la tapa del motor (z 78-83, parámetro `z_separador`).
